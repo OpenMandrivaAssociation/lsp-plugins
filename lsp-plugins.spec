@@ -49,14 +49,14 @@ make config FEATURES='lv2 vst2 ladspa jack xdg' \
 
 %files
 #doc %{_datadir}/doc/lsp-plugins/
-%{_bindir}/*
-%{_libdir}/lsp-plugins/liblsp-plugins-jack-%{version}.so
+#{_bindir}/*
+#{_libdir}/lsp-plugins/liblsp-plugins-jack-%{version}.so
 %{_libdir}/lv2/lsp-plugins.lv2/*
 %{_libdir}/vst/lsp-plugins.vst/
 %{_libdir}/ladspa/lsp-plugins-ladspa.so
-%{_datadir}/applications/lsp-plugins.desktop
+#{_datadir}/applications/lsp-plugins.desktop
 #{_datadir}/applications/in.lsp_plug.lsp_plugins*
 #{_datadir}/desktop-directories/lsp-plugins.directory
-%{_datadir}/icons/hicolor/*x*/apps/lsp-plugins.png
-%{_datadir}/icons/hicolor/scalable/apps/lsp-plugins.svg
+#{_datadir}/icons/hicolor/*x*/apps/lsp-plugins.png
+#{_datadir}/icons/hicolor/scalable/apps/lsp-plugins.svg
 #{_sysconfdir}/xdg/menus/applications-merged/%{name}.menu
