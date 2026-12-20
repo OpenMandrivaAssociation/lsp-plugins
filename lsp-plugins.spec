@@ -4,7 +4,7 @@
 Name:		lsp-plugins
 Summary:	A collection of plugins which aim to bring new, non existing plugins to Linux
 Version:	1.2.37
-Release:	1
+Release:	2
 License:	GPLv3
 Group:		System/Libraries
 URL:		https://github.com/sadko4u/lsp-plugins/releases
@@ -22,6 +22,14 @@ BuildRequires:	pkgconfig(sndfile)
 BuildRequires:  pkgconfig(opengl)
 BuildRequires:	pkgconfig(xrandr)
 
+# In extra
+BuildRequires:	pkgconfig(clap)
+
+BuildRequires:	pkgconfig(libpipewire-0.3)
+BuildRequires:	pkgconfig(vst3sdk)
+BuildRequires:	pkgconfig(freetype2)
+BuildRequires:	pkgconfig(gstreamer-audio-1.0)
+
 %description
 LSP (Linux Studio Plugins) is a collection of open-source plugins currently
 compatible with LADSPA, LV2 and LinuxVST formats.
@@ -32,7 +40,7 @@ Experimental support of ARMv7 added since version 1.1.4.
 %autosetup -p1 -n lsp-plugins
 
 %build
-make config FEATURES='lv2 vst2 ladspa jack xdg' \
+make config FEATURES='gst pipewire lv2 vst2 vst3 ladspa launcher standalone jack xdg clap' \
 %make_build PREFIX=%{_prefix} LIBDIR=%{_libdir} SHAREDDIR=%{_datadir} BINDIR=%{_bindir}
     BUILD_MODULES='lv2 vst ladspa jack'
 
